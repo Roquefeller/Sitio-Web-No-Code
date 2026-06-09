@@ -1,0 +1,164 @@
+{% extends 'ia_site/base.html' %}
+
+{% block title %}NeuroMind | Definición de IA{% endblock %}
+
+{% block extra_css %}
+<style>
+    .content-page { padding: 0 0 5rem; }
+
+    .author-cards { display: flex; flex-direction: column; gap: 1.5rem; margin: 2rem 0; }
+
+    .author-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1.5rem;
+        align-items: start;
+        transition: all 0.3s;
+        animation: fadeUp 0.5s ease both;
+    }
+
+    .author-card:hover {
+        border-color: rgba(0,212,255,0.3);
+        box-shadow: 0 10px 40px rgba(0,212,255,0.05);
+    }
+
+    .author-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        flex-shrink: 0;
+    }
+
+    .av1 { background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); }
+    .av2 { background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2); }
+    .av3 { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.2); }
+
+    .author-info { flex: 1; }
+
+    .author-name {
+        font-family: 'Syne', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 0.25rem;
+    }
+
+    .author-meta {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+        font-weight: 500;
+    }
+
+    .author-quote {
+        border-left: 3px solid var(--accent);
+        padding: 1rem 1.25rem;
+        background: rgba(0,212,255,0.04);
+        border-radius: 0 8px 8px 0;
+        font-style: italic;
+        color: var(--text);
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: 0.75rem;
+    }
+
+    .author-analysis { font-size: 0.88rem; line-height: 1.7; }
+
+    .intro-section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .intro-section h2 {
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+        color: var(--text);
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="content-page">
+    <div class="container">
+        <div class="page-header">
+            <div class="breadcrumb">
+                <a href="/dashboard/">Dashboard</a>
+                <span>›</span>
+                <span>Definición de IA</span>
+            </div>
+            <span class="tag tag-cyan" style="margin-bottom:1rem; display:inline-flex">🤖 Módulo 1</span>
+            <h1 style="font-size:2.5rem; letter-spacing:-0.03em; margin-bottom:0.75rem">¿Qué es la Inteligencia Artificial?</h1>
+            <p style="max-width:600px">Exploramos la definición de la IA a través de 3 autores clave que han marcado el campo desde sus inicios hasta la actualidad.</p>
+        </div>
+
+        <div class="intro-section">
+            <h2>Introducción</h2>
+            <p>La Inteligencia Artificial (IA) es un campo de la informática que busca crear sistemas capaces de realizar tareas que normalmente requieren inteligencia humana, como el razonamiento, el aprendizaje, la percepción y la resolución de problemas. Desde mediados del siglo XX, distintos autores han intentado definirla desde perspectivas complementarias.</p>
+        </div>
+
+        <h2 style="font-size:1.5rem; margin-bottom:0.25rem; color:var(--text)">Definiciones por autores</h2>
+        <p style="margin-bottom:1.5rem; font-size:0.9rem">Tres referentes fundamentales del campo de la IA</p>
+
+        <div class="author-cards">
+
+            <div class="author-card" style="animation-delay:0.1s">
+                <div class="author-avatar av1">🧑‍💻</div>
+                <div class="author-info">
+                    <div class="author-name">John McCarthy</div>
+                    <div class="author-meta">1956 · Conferencia de Dartmouth — "Padre de la IA"</div>
+                    <div class="author-quote">
+                        "La Inteligencia Artificial es la ciencia e ingeniería de hacer máquinas inteligentes, especialmente programas de computadora inteligentes."
+                    </div>
+                    <p class="author-analysis">McCarthy fue quien acuñó el término "Inteligencia Artificial" en 1956. Su definición es amplia e ingenieril: pone el foco en <em class="highlight">construir sistemas capaces de comportarse de manera inteligente</em>, sin necesidad de replicar exactamente la inteligencia biológica.</p>
+                </div>
+            </div>
+
+            <div class="author-card" style="animation-delay:0.2s">
+                <div class="author-avatar av2">🔢</div>
+                <div class="author-info">
+                    <div class="author-name">Alan Turing</div>
+                    <div class="author-meta">1950 · "Computing Machinery and Intelligence" — Pionero de la computación</div>
+                    <div class="author-quote">
+                        "Propongo que consideremos la pregunta: ¿Pueden pensar las máquinas?" — y propuso el Test de Turing como criterio de inteligencia.
+                    </div>
+                    <p class="author-analysis">Turing no dio una definición directa, sino que reformuló el problema: en vez de preguntar si las máquinas piensan, propuso evaluarlas por su <em class="highlight">comportamiento observable</em>. Si una máquina puede imitar una conversación humana de manera indistinguible, entonces puede considerarse inteligente. Este es el célebre Test de Turing.</p>
+                </div>
+            </div>
+
+            <div class="author-card" style="animation-delay:0.3s">
+                <div class="author-avatar av3">📘</div>
+                <div class="author-info">
+                    <div class="author-name">Stuart Russell y Peter Norvig</div>
+                    <div class="author-meta">1995 · "Artificial Intelligence: A Modern Approach" — Texto de referencia mundial</div>
+                    <div class="author-quote">
+                        "La IA es el estudio de agentes que reciben percepciones del entorno y realizan acciones. Cada uno de esos agentes implementa una función que asigna percepciones a acciones."
+                    </div>
+                    <p class="author-analysis">Russell y Norvig unificaron el campo mediante el concepto de <em class="highlight">agente racional</em>: un sistema que actúa para maximizar su desempeño dado su conocimiento y percepciones. Su libro es el más utilizado en cursos universitarios de IA en el mundo.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap">
+            <a href="/redes-neuronales/" class="btn btn-primary">Siguiente: Redes Neuronales →</a>
+            <a href="/dashboard/" class="btn btn-outline">← Volver al Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

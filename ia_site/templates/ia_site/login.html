@@ -1,0 +1,151 @@
+{% extends 'ia_site/base.html' %}
+
+{% block title %}NeuroMind | Ingresar{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-wrapper {
+        min-height: calc(100vh - 64px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+    }
+
+    .login-box {
+        width: 100%;
+        max-width: 420px;
+        animation: fadeUp 0.5s ease both;
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .login-icon {
+        width: 64px;
+        height: 64px;
+        background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(124,58,237,0.2));
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        margin: 0 auto 1.5rem;
+    }
+
+    .login-header h1 {
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin-bottom: 0.4rem;
+    }
+
+    .login-header p {
+        font-size: 0.9rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        color: var(--text);
+        font-size: 1rem;
+        font-family: 'DM Sans', sans-serif;
+        transition: all 0.2s;
+        outline: none;
+    }
+
+    .form-group input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+    }
+
+    .form-group input::placeholder { color: var(--text-muted); }
+
+    .login-btn {
+        width: 100%;
+        padding: 0.9rem;
+        font-size: 1rem;
+        border-radius: 10px;
+        margin-top: 0.5rem;
+        justify-content: center;
+    }
+
+    .login-card {
+        padding: 2.5rem;
+    }
+
+    .login-hint {
+        text-align: center;
+        margin-top: 1.5rem;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        padding: 0.75rem;
+        background: var(--surface2);
+        border-radius: 8px;
+        border: 1px solid var(--border);
+    }
+
+    .login-hint strong { color: var(--accent); }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(24px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-box">
+        <div class="login-header">
+            <div class="login-icon">🔐</div>
+            <h1>Bienvenido</h1>
+            <p>Ingresá tus credenciales para acceder al contenido</p>
+        </div>
+
+        <div class="card login-card">
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" name="username" placeholder="Ingresá tu usuario" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="Ingresá tu contraseña" required>
+                </div>
+                {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-error" style="margin-bottom:1rem">⚠️ {{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+                <button type="submit" class="btn btn-primary login-btn">Ingresar →</button>
+            </form>
+        </div>
+
+        <div class="login-hint">
+            Usuario de prueba: <strong>admin</strong> / Contraseña: <strong>admin123</strong>
+        </div>
+    </div>
+</div>
+{% endblock %}

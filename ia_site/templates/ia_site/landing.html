@@ -1,0 +1,194 @@
+{% extends 'ia_site/base.html' %}
+
+{% block title %}NeuroMind | Inteligencia Artificial{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        min-height: calc(100vh - 64px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 4rem 2rem;
+        position: relative;
+    }
+
+    .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        animation: fadeUp 0.6s ease both;
+    }
+
+    .hero h1 {
+        font-size: clamp(3rem, 8vw, 6rem);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        margin-bottom: 1.5rem;
+        animation: fadeUp 0.6s ease 0.1s both;
+    }
+
+    .hero h1 .gradient {
+        background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 50%, var(--accent3) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero p {
+        font-size: 1.15rem;
+        max-width: 540px;
+        margin: 0 auto 2.5rem;
+        line-height: 1.8;
+        animation: fadeUp 0.6s ease 0.2s both;
+    }
+
+    .hero-cta {
+        display: flex;
+        gap: 1rem;
+        animation: fadeUp 0.6s ease 0.3s both;
+    }
+
+    .hero-cta .btn { font-size: 1rem; padding: 0.75rem 2rem; border-radius: 10px; }
+
+    .features {
+        padding: 5rem 0;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3rem;
+    }
+
+    .feature-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+        animation: fadeUp 0.5s ease both;
+        transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0,212,255,0.3);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .feature-icon.cyan { background: rgba(0,212,255,0.1); }
+    .feature-icon.purple { background: rgba(124,58,237,0.1); }
+    .feature-icon.amber { background: rgba(245,158,11,0.1); }
+
+    .feature-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+        color: var(--text);
+    }
+
+    .feature-card p { font-size: 0.9rem; }
+
+    .section-label {
+        font-family: 'Syne', sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+    }
+
+    .orb-hero {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(24px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="orb-hero"></div>
+    <div class="hero-eyebrow">
+        <span class="tag tag-cyan">🧠 Proyecto Académico</span>
+    </div>
+    <h1>
+        Explorando la<br>
+        <span class="gradient">Inteligencia Artificial</span>
+    </h1>
+    <p>Un sitio educativo sobre Inteligencia Artificial, Redes Neuronales y sus tipos. Creado con Django y Python.</p>
+    <div class="hero-cta">
+        <a href="/login/" class="btn btn-primary">Ingresar al sitio →</a>
+        <a href="#contenido" class="btn btn-outline">Ver contenido</a>
+    </div>
+</div>
+
+<section class="features" id="contenido">
+    <div class="container">
+        <div class="section-label">Contenido disponible</div>
+        <h2 class="section-title">¿Qué vas a encontrar?</h2>
+        <div class="features-grid">
+            <div class="feature-card" style="animation-delay:0.1s">
+                <div class="feature-icon cyan">🤖</div>
+                <h3>Definición de IA</h3>
+                <p>Exploramos qué es la Inteligencia Artificial con definiciones de 3 autores de referencia: McCarthy, Turing y Russell & Norvig.</p>
+            </div>
+            <div class="feature-card" style="animation-delay:0.2s">
+                <div class="feature-icon purple">🧠</div>
+                <h3>Redes Neuronales Artificiales</h3>
+                <p>Qué son las redes neuronales artificiales en el contexto de la IA y cómo funcionan inspiradas en el cerebro humano.</p>
+            </div>
+            <div class="feature-card" style="animation-delay:0.3s">
+                <div class="feature-icon amber">🔬</div>
+                <h3>Tipos de Redes Neuronales</h3>
+                <p>CNN, RNN, GAN, Transformers y más. Todos los tipos de redes neuronales artificiales que existen.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,202 @@
+{% extends 'ia_site/base.html' %}
+
+{% block title %}NeuroMind | Redes Neuronales{% endblock %}
+
+{% block extra_css %}
+<style>
+    .content-page { padding: 0 0 5rem; }
+
+    .neuron-diagram {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 2rem;
+        margin: 2rem 0;
+        text-align: center;
+    }
+
+    .neuron-diagram svg { max-width: 100%; height: auto; }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.25rem;
+        margin: 2rem 0;
+    }
+
+    .info-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.5rem;
+        animation: fadeUp 0.4s ease both;
+        transition: all 0.3s;
+    }
+
+    .info-item:hover {
+        border-color: rgba(124,58,237,0.3);
+        transform: translateY(-3px);
+    }
+
+    .info-item-icon {
+        font-size: 1.75rem;
+        margin-bottom: 0.75rem;
+        display: block;
+    }
+
+    .info-item h3 { font-size: 1rem; margin-bottom: 0.4rem; color: var(--text); }
+    .info-item p { font-size: 0.875rem; }
+
+    .content-block {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .content-block h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        color: var(--text);
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .content-block p { margin-bottom: 0.75rem; }
+    .content-block p:last-child { margin-bottom: 0; }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="content-page">
+    <div class="container">
+        <div class="page-header">
+            <div class="breadcrumb">
+                <a href="/dashboard/">Dashboard</a>
+                <span>›</span>
+                <span>Redes Neuronales</span>
+            </div>
+            <span class="tag tag-purple" style="margin-bottom:1rem; display:inline-flex">🧠 Módulo 2</span>
+            <h1 style="font-size:2.5rem; letter-spacing:-0.03em; margin-bottom:0.75rem">Redes Neuronales Artificiales</h1>
+            <p style="max-width:620px">Sistemas computacionales inspirados en la estructura del cerebro humano, diseñados para aprender patrones a partir de datos.</p>
+        </div>
+
+        <div class="content-block">
+            <h2>¿Qué son las Redes Neuronales Artificiales?</h2>
+            <p>Las Redes Neuronales Artificiales (RNA) son modelos computacionales inspirados en el funcionamiento del sistema nervioso biológico humano. Están compuestas por unidades de procesamiento llamadas <strong class="highlight">neuronas artificiales</strong> o nodos, organizadas en capas interconectadas.</p>
+            <p>Cada neurona recibe una o más entradas, les aplica pesos (importancia), las suma y pasa el resultado por una función de activación para producir una salida. Este proceso, repetido en redes de miles o millones de neuronas, permite aprender patrones extremadamente complejos.</p>
+            <p>Son la base del <strong class="highlight">aprendizaje profundo (Deep Learning)</strong>, rama de la IA que ha producido los avances más revolucionarios de los últimos años: reconocimiento de imágenes, traducción automática, generación de texto, y más.</p>
+        </div>
+
+        <div class="neuron-diagram">
+            <h3 style="font-size:1rem; color:var(--text-muted); margin-bottom:1.5rem; font-family:'DM Sans',sans-serif; font-weight:500">Estructura básica de una Red Neuronal</h3>
+            <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" style="max-width:600px">
+                <!-- Layer labels -->
+                <text x="80" y="20" text-anchor="middle" fill="#6b7fa3" font-size="11" font-family="DM Sans">Capa de Entrada</text>
+                <text x="350" y="20" text-anchor="middle" fill="#6b7fa3" font-size="11" font-family="DM Sans">Capas Ocultas</text>
+                <text x="620" y="20" text-anchor="middle" fill="#6b7fa3" font-size="11" font-family="DM Sans">Capa de Salida</text>
+
+                <!-- Connections (draw first so nodes are on top) -->
+                <!-- Input to hidden1 -->
+                <line x1="110" y1="80" x2="270" y2="80" stroke="rgba(0,212,255,0.2)" stroke-width="1.5"/>
+                <line x1="110" y1="80" x2="270" y2="140" stroke="rgba(0,212,255,0.2)" stroke-width="1.5"/>
+                <line x1="110" y1="80" x2="270" y2="200" stroke="rgba(0,212,255,0.2)" stroke-width="1.5"/>
+                <line x1="110" y1="140" x2="270" y2="80" stroke="rgba(0,212,255,0.2)" stroke-width="1.5"/>
+                <line x1="110" y1="140" x2="270" y2="140" stroke="rgba(0,212,255,0.2)" stroke-width="1.5"/>
+                <line x1="110" y1="140" x2="270" y2="200" stroke="rgba(0,212,255,0.2)" stroke-width="1.5"/>
+                <line x1="110" y1="200" x2="270" y2="80" stroke="rgba(0,212,255,0.2)" stroke-width="1.5"/>
+                <line x1="110" y1="200" x2="270" y2="140" stroke="rgba(0,212,255,0.2)" stroke-width="1.5"/>
+                <line x1="110" y1="200" x2="270" y2="200" stroke="rgba(0,212,255,0.2)" stroke-width="1.5"/>
+
+                <!-- Hidden1 to hidden2 -->
+                <line x1="300" y1="80" x2="430" y2="80" stroke="rgba(124,58,237,0.25)" stroke-width="1.5"/>
+                <line x1="300" y1="80" x2="430" y2="140" stroke="rgba(124,58,237,0.25)" stroke-width="1.5"/>
+                <line x1="300" y1="80" x2="430" y2="200" stroke="rgba(124,58,237,0.25)" stroke-width="1.5"/>
+                <line x1="300" y1="140" x2="430" y2="80" stroke="rgba(124,58,237,0.25)" stroke-width="1.5"/>
+                <line x1="300" y1="140" x2="430" y2="140" stroke="rgba(124,58,237,0.25)" stroke-width="1.5"/>
+                <line x1="300" y1="140" x2="430" y2="200" stroke="rgba(124,58,237,0.25)" stroke-width="1.5"/>
+                <line x1="300" y1="200" x2="430" y2="80" stroke="rgba(124,58,237,0.25)" stroke-width="1.5"/>
+                <line x1="300" y1="200" x2="430" y2="140" stroke="rgba(124,58,237,0.25)" stroke-width="1.5"/>
+                <line x1="300" y1="200" x2="430" y2="200" stroke="rgba(124,58,237,0.25)" stroke-width="1.5"/>
+
+                <!-- Hidden2 to output -->
+                <line x1="460" y1="80" x2="590" y2="110" stroke="rgba(245,158,11,0.25)" stroke-width="1.5"/>
+                <line x1="460" y1="140" x2="590" y2="110" stroke="rgba(245,158,11,0.25)" stroke-width="1.5"/>
+                <line x1="460" y1="200" x2="590" y2="110" stroke="rgba(245,158,11,0.25)" stroke-width="1.5"/>
+                <line x1="460" y1="80" x2="590" y2="170" stroke="rgba(245,158,11,0.25)" stroke-width="1.5"/>
+                <line x1="460" y1="140" x2="590" y2="170" stroke="rgba(245,158,11,0.25)" stroke-width="1.5"/>
+                <line x1="460" y1="200" x2="590" y2="170" stroke="rgba(245,158,11,0.25)" stroke-width="1.5"/>
+
+                <!-- Input neurons -->
+                <circle cx="110" cy="80" r="22" fill="#0d1525" stroke="#00d4ff" stroke-width="2"/>
+                <text x="110" y="85" text-anchor="middle" fill="#00d4ff" font-size="13">x₁</text>
+                <circle cx="110" cy="140" r="22" fill="#0d1525" stroke="#00d4ff" stroke-width="2"/>
+                <text x="110" y="145" text-anchor="middle" fill="#00d4ff" font-size="13">x₂</text>
+                <circle cx="110" cy="200" r="22" fill="#0d1525" stroke="#00d4ff" stroke-width="2"/>
+                <text x="110" y="205" text-anchor="middle" fill="#00d4ff" font-size="13">x₃</text>
+
+                <!-- Hidden1 neurons -->
+                <circle cx="285" cy="80" r="22" fill="#0d1525" stroke="#7c3aed" stroke-width="2"/>
+                <text x="285" y="85" text-anchor="middle" fill="#a78bfa" font-size="11">h₁</text>
+                <circle cx="285" cy="140" r="22" fill="#0d1525" stroke="#7c3aed" stroke-width="2"/>
+                <text x="285" y="145" text-anchor="middle" fill="#a78bfa" font-size="11">h₂</text>
+                <circle cx="285" cy="200" r="22" fill="#0d1525" stroke="#7c3aed" stroke-width="2"/>
+                <text x="285" y="205" text-anchor="middle" fill="#a78bfa" font-size="11">h₃</text>
+
+                <!-- Hidden2 neurons -->
+                <circle cx="445" cy="80" r="22" fill="#0d1525" stroke="#7c3aed" stroke-width="2"/>
+                <text x="445" y="85" text-anchor="middle" fill="#a78bfa" font-size="11">h₄</text>
+                <circle cx="445" cy="140" r="22" fill="#0d1525" stroke="#7c3aed" stroke-width="2"/>
+                <text x="445" y="145" text-anchor="middle" fill="#a78bfa" font-size="11">h₅</text>
+                <circle cx="445" cy="200" r="22" fill="#0d1525" stroke="#7c3aed" stroke-width="2"/>
+                <text x="445" y="205" text-anchor="middle" fill="#a78bfa" font-size="11">h₆</text>
+
+                <!-- Output neurons -->
+                <circle cx="605" cy="110" r="22" fill="#0d1525" stroke="#f59e0b" stroke-width="2"/>
+                <text x="605" y="115" text-anchor="middle" fill="#f59e0b" font-size="11">y₁</text>
+                <circle cx="605" cy="170" r="22" fill="#0d1525" stroke="#f59e0b" stroke-width="2"/>
+                <text x="605" y="175" text-anchor="middle" fill="#f59e0b" font-size="11">y₂</text>
+
+                <!-- Layer separators -->
+                <line x1="155" y1="40" x2="155" y2="260" stroke="var(--border)" stroke-width="1" stroke-dasharray="4,4"/>
+                <line x1="520" y1="40" x2="520" y2="260" stroke="var(--border)" stroke-width="1" stroke-dasharray="4,4"/>
+            </svg>
+            <p style="font-size:0.8rem; margin-top:1rem">Cada círculo es una neurona; cada línea es una conexión con un peso asociado</p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item" style="animation-delay:0.1s">
+                <span class="info-item-icon">📥</span>
+                <h3>Capa de Entrada</h3>
+                <p>Recibe los datos en bruto: píxeles de una imagen, palabras de un texto, valores numéricos, etc.</p>
+            </div>
+            <div class="info-item" style="animation-delay:0.15s">
+                <span class="info-item-icon">⚙️</span>
+                <h3>Capas Ocultas</h3>
+                <p>Procesan y transforman la información de forma progresiva, extrayendo características cada vez más abstractas.</p>
+            </div>
+            <div class="info-item" style="animation-delay:0.2s">
+                <span class="info-item-icon">📤</span>
+                <h3>Capa de Salida</h3>
+                <p>Produce el resultado final: una clasificación, un valor numérico, texto generado, etc.</p>
+            </div>
+            <div class="info-item" style="animation-delay:0.25s">
+                <span class="info-item-icon">🎯</span>
+                <h3>Aprendizaje</h3>
+                <p>La red ajusta sus pesos mediante el algoritmo de backpropagation para minimizar el error en sus predicciones.</p>
+            </div>
+        </div>
+
+        <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap">
+            <a href="/tipos-redes/" class="btn btn-primary">Siguiente: Tipos de Redes →</a>
+            <a href="/ia/" class="btn btn-outline">← Definición de IA</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

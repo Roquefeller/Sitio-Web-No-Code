@@ -1,0 +1,242 @@
+{% extends 'ia_site/base.html' %}
+
+{% block title %}NeuroMind | Tipos de Redes Neuronales{% endblock %}
+
+{% block extra_css %}
+<style>
+    .content-page { padding: 0 0 5rem; }
+
+    .types-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .type-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.75rem;
+        transition: all 0.3s;
+        animation: fadeUp 0.4s ease both;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .type-card::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 3px;
+        opacity: 0;
+        transition: opacity 0.3s;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .type-card:hover { transform: translateY(-4px); }
+    .type-card:hover::after { opacity: 1; }
+
+    .type-card.c1::after { background: linear-gradient(90deg, #00d4ff, #0099cc); }
+    .type-card.c2::after { background: linear-gradient(90deg, #7c3aed, #4f46e5); }
+    .type-card.c3::after { background: linear-gradient(90deg, #f59e0b, #d97706); }
+    .type-card.c4::after { background: linear-gradient(90deg, #10b981, #059669); }
+    .type-card.c5::after { background: linear-gradient(90deg, #ef4444, #dc2626); }
+    .type-card.c6::after { background: linear-gradient(90deg, #ec4899, #db2777); }
+
+    .type-card:hover.c1 { border-color: rgba(0,212,255,0.3); box-shadow: 0 12px 40px rgba(0,212,255,0.06); }
+    .type-card:hover.c2 { border-color: rgba(124,58,237,0.3); box-shadow: 0 12px 40px rgba(124,58,237,0.06); }
+    .type-card:hover.c3 { border-color: rgba(245,158,11,0.3); box-shadow: 0 12px 40px rgba(245,158,11,0.06); }
+    .type-card:hover.c4 { border-color: rgba(16,185,129,0.3); box-shadow: 0 12px 40px rgba(16,185,129,0.06); }
+    .type-card:hover.c5 { border-color: rgba(239,68,68,0.3); box-shadow: 0 12px 40px rgba(239,68,68,0.06); }
+    .type-card:hover.c6 { border-color: rgba(236,72,153,0.3); box-shadow: 0 12px 40px rgba(236,72,153,0.06); }
+
+    .type-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .type-icon {
+        font-size: 2rem;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+
+    .type-acronym {
+        font-family: 'Syne', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--text);
+        letter-spacing: -0.02em;
+        margin-bottom: 0.15rem;
+    }
+
+    .type-fullname {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+
+    .type-desc { font-size: 0.875rem; line-height: 1.7; margin-bottom: 1rem; }
+
+    .type-uses {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .use-tag {
+        font-size: 0.72rem;
+        padding: 0.2rem 0.6rem;
+        border-radius: 99px;
+        font-weight: 600;
+        background: var(--surface2);
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+    }
+
+    .summary-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-top: 2rem;
+    }
+
+    .summary-box h2 { font-size: 1.3rem; margin-bottom: 1rem; color: var(--text); }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="content-page">
+    <div class="container">
+        <div class="page-header">
+            <div class="breadcrumb">
+                <a href="/dashboard/">Dashboard</a>
+                <span>›</span>
+                <span>Tipos de Redes Neuronales</span>
+            </div>
+            <span class="tag tag-amber" style="margin-bottom:1rem; display:inline-flex">🔬 Módulo 3</span>
+            <h1 style="font-size:2.5rem; letter-spacing:-0.03em; margin-bottom:0.75rem">Tipos de Redes Neuronales</h1>
+            <p style="max-width:620px">Existen múltiples arquitecturas de redes neuronales artificiales, cada una diseñada para resolver tipos específicos de problemas.</p>
+        </div>
+
+        <div class="types-grid">
+
+            <div class="type-card c1" style="animation-delay:0.05s">
+                <div class="type-header">
+                    <span class="type-icon">🖼️</span>
+                    <div>
+                        <div class="type-acronym">CNN</div>
+                        <div class="type-fullname">Convolutional Neural Network / Red Neuronal Convolucional</div>
+                    </div>
+                </div>
+                <p class="type-desc">Diseñadas para procesar datos con estructura de grilla, como imágenes. Usan filtros (convoluciones) que detectan bordes, texturas y formas de manera jerárquica. Revolucionaron la visión artificial.</p>
+                <div class="type-uses">
+                    <span class="use-tag">Reconocimiento de imágenes</span>
+                    <span class="use-tag">Visión por computadora</span>
+                    <span class="use-tag">Diagnóstico médico</span>
+                </div>
+            </div>
+
+            <div class="type-card c2" style="animation-delay:0.1s">
+                <div class="type-header">
+                    <span class="type-icon">🔄</span>
+                    <div>
+                        <div class="type-acronym">RNN</div>
+                        <div class="type-fullname">Recurrent Neural Network / Red Neuronal Recurrente</div>
+                    </div>
+                </div>
+                <p class="type-desc">Tienen conexiones que forman ciclos, permitiéndoles mantener una "memoria" de entradas anteriores. Ideales para datos secuenciales donde el orden importa, como el lenguaje o el habla.</p>
+                <div class="type-uses">
+                    <span class="use-tag">Procesamiento de texto</span>
+                    <span class="use-tag">Traducción</span>
+                    <span class="use-tag">Predicción de series</span>
+                </div>
+            </div>
+
+            <div class="type-card c3" style="animation-delay:0.15s">
+                <div class="type-header">
+                    <span class="type-icon">🧬</span>
+                    <div>
+                        <div class="type-acronym">LSTM</div>
+                        <div class="type-fullname">Long Short-Term Memory / Memoria a Largo y Corto Plazo</div>
+                    </div>
+                </div>
+                <p class="type-desc">Variante avanzada de las RNN que resuelve el problema del "olvido" en secuencias largas mediante compuertas (gates) que controlan qué información retener o descartar.</p>
+                <div class="type-uses">
+                    <span class="use-tag">Reconocimiento de voz</span>
+                    <span class="use-tag">Generación de texto</span>
+                    <span class="use-tag">Análisis de sentimiento</span>
+                </div>
+            </div>
+
+            <div class="type-card c4" style="animation-delay:0.2s">
+                <div class="type-header">
+                    <span class="type-icon">⚔️</span>
+                    <div>
+                        <div class="type-acronym">GAN</div>
+                        <div class="type-fullname">Generative Adversarial Network / Red Generativa Adversaria</div>
+                    </div>
+                </div>
+                <p class="type-desc">Dos redes compiten: un Generador crea datos sintéticos y un Discriminador intenta detectarlos. El resultado es un generador capaz de crear imágenes, videos o audio altamente realistas.</p>
+                <div class="type-uses">
+                    <span class="use-tag">Generación de imágenes</span>
+                    <span class="use-tag">Deepfakes</span>
+                    <span class="use-tag">Arte con IA</span>
+                </div>
+            </div>
+
+            <div class="type-card c5" style="animation-delay:0.25s">
+                <div class="type-header">
+                    <span class="type-icon">🔀</span>
+                    <div>
+                        <div class="type-acronym">Transformers</div>
+                        <div class="type-fullname">Arquitectura de Atención Multi-Cabeza</div>
+                    </div>
+                </div>
+                <p class="type-desc">Arquitectura revolucionaria basada en mecanismos de "atención" que permiten al modelo enfocarse en distintas partes del input al mismo tiempo. Base de GPT, BERT, y los modelos de lenguaje modernos.</p>
+                <div class="type-uses">
+                    <span class="use-tag">ChatGPT / Claude</span>
+                    <span class="use-tag">Traducción automática</span>
+                    <span class="use-tag">Código generado por IA</span>
+                </div>
+            </div>
+
+            <div class="type-card c6" style="animation-delay:0.3s">
+                <div class="type-header">
+                    <span class="type-icon">🌐</span>
+                    <div>
+                        <div class="type-acronym">AE / VAE</div>
+                        <div class="type-fullname">Autoencoders / Variational Autoencoders</div>
+                    </div>
+                </div>
+                <p class="type-desc">Aprenden a comprimir datos en una representación compacta (codificación) y luego reconstruirlos. Los VAE permiten generar nuevas muestras similares a los datos de entrenamiento.</p>
+                <div class="type-uses">
+                    <span class="use-tag">Compresión de datos</span>
+                    <span class="use-tag">Detección de anomalías</span>
+                    <span class="use-tag">Generación de imágenes</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="summary-box">
+            <h2>Resumen comparativo</h2>
+            <p>Cada arquitectura tiene sus fortalezas. Las <strong class="highlight">CNN</strong> dominan en visión; las <strong class="highlight">LSTM</strong> y <strong class="highlight">Transformers</strong> en lenguaje; las <strong class="highlight">GAN</strong> en generación. En la práctica, los modelos modernos como GPT-4 o Claude combinan múltiples arquitecturas y técnicas para obtener lo mejor de cada una.</p>
+        </div>
+
+        <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap">
+            <a href="/dashboard/" class="btn btn-primary">Volver al Dashboard</a>
+            <a href="/redes-neuronales/" class="btn btn-outline">← Redes Neuronales</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
